@@ -1,0 +1,369 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Fake Image Problem: Who Should Protect Children From AI?</title>
+<meta name="description" content="An explanatory feature on AI-generated fake images of children, why safety filters fail, and why companies should be responsible.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Libre+Franklin:wght@400;500;600;700;800&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;0,8..60,700;1,8..60,400&family=UnifrakturCook:wght@700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --ink: #121212;
+    --gray: #5a5a5a;
+    --light: #727272;
+    --rule: #dfdfdf;
+    --accent: #326891;
+    --serif: "Source Serif 4", Georgia, "Times New Roman", serif;
+    --sans: "Libre Franklin", "Helvetica Neue", Arial, sans-serif;
+  }
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body { margin: 0; background: #fff; color: var(--ink); font-family: var(--serif); }
+  a { color: var(--accent); }
+
+  /* Top bar and masthead */
+  .topbar {
+    border-bottom: 1px solid var(--rule);
+    font-family: var(--sans); font-size: 11px; font-weight: 600;
+    letter-spacing: .04em; text-transform: uppercase; color: var(--gray);
+    display: flex; justify-content: space-between; padding: 10px 20px;
+  }
+  .masthead { text-align: center; padding: 18px 20px 10px; border-bottom: 1px solid var(--ink); }
+  .masthead .name { font-family: "UnifrakturCook", var(--serif); font-size: 44px; line-height: 1; margin: 0; }
+  .masthead .tag { font-family: var(--sans); font-size: 11px; color: var(--light); margin-top: 6px; letter-spacing: .02em; }
+  .sections {
+    display: flex; justify-content: center; flex-wrap: wrap; gap: 22px;
+    font-family: var(--sans); font-size: 12px; font-weight: 500;
+    padding: 9px 20px; border-bottom: 3px double var(--ink);
+  }
+  .sections span.on { font-weight: 700; }
+
+  /* Article header */
+  header.article { max-width: 680px; margin: 40px auto 0; padding: 0 20px; }
+  .kicker { font-family: var(--sans); font-size: 13px; font-weight: 700; color: var(--accent); letter-spacing: .02em; margin-bottom: 12px; }
+  h1 { font-family: var(--serif); font-weight: 700; font-size: 44px; line-height: 1.1; margin: 0 0 16px; letter-spacing: -.01em; }
+  .dek { font-family: var(--serif); font-size: 22px; line-height: 1.4; color: #363636; margin: 0 0 24px; }
+  .byline { font-family: var(--sans); font-size: 14px; font-weight: 700; margin: 0; }
+  .dateline { font-family: var(--sans); font-size: 13px; color: var(--light); margin: 4px 0 0; }
+  .note { font-family: var(--sans); font-size: 12px; color: var(--light); margin-top: 6px; font-style: italic; }
+
+  /* Body */
+  main { max-width: 680px; margin: 32px auto 80px; padding: 0 20px; }
+  main p, main li { font-size: 20px; line-height: 1.6; }
+  main p { margin: 0 0 24px; }
+  main p.lede::first-letter {
+    float: left; font-size: 76px; line-height: .82; font-weight: 700;
+    padding: 6px 8px 0 0;
+  }
+  h2 { font-family: var(--sans); font-size: 22px; font-weight: 700; line-height: 1.3; margin: 44px 0 14px; }
+  h3 { font-family: var(--sans); font-size: 16px; font-weight: 700; margin: 30px 0 10px; text-transform: uppercase; letter-spacing: .04em; color: #333; }
+  ul, ol { padding-left: 24px; margin: 0 0 24px; }
+  li { margin-bottom: 12px; }
+  .cite { font-family: var(--sans); font-size: 13px; text-decoration: none; vertical-align: 2px; white-space: nowrap; }
+  .cite:hover { text-decoration: underline; }
+
+  .question {
+    border-top: 1px solid var(--ink); border-bottom: 1px solid var(--rule);
+    padding: 20px 0 6px; margin: 34px 0;
+  }
+  .question p { font-size: 21px; }
+  .question b { font-family: var(--sans); font-size: 13px; text-transform: uppercase; letter-spacing: .05em; display: block; margin-bottom: 4px; color: var(--accent); }
+
+  blockquote.pull {
+    margin: 40px 0; padding: 0; border: 0; text-align: center;
+    font-family: var(--serif); font-size: 28px; line-height: 1.3; font-style: italic;
+  }
+  blockquote.pull cite { display: block; margin-top: 12px; font-family: var(--sans); font-size: 13px; font-style: normal; color: var(--light); }
+
+  table { width: 100%; border-collapse: collapse; margin: 8px 0 28px; font-family: var(--sans); font-size: 15px; line-height: 1.45; }
+  th { text-align: left; font-weight: 700; border-bottom: 2px solid var(--ink); padding: 8px 10px 8px 0; }
+  td { border-bottom: 1px solid var(--rule); padding: 10px 10px 10px 0; vertical-align: top; }
+
+  figure { margin: 36px -40px; }
+  figure svg { width: 100%; height: auto; display: block; }
+  figcaption { font-family: var(--sans); font-size: 13px; line-height: 1.45; color: var(--gray); margin: 10px 40px 0; }
+  figcaption .credit { display: block; color: #999; font-size: 11px; margin-top: 3px; text-transform: uppercase; letter-spacing: .03em; }
+
+  .endmark { text-align: center; margin: 40px 0; color: var(--light); letter-spacing: .6em; }
+  section.refs { border-top: 1px solid var(--ink); padding-top: 8px; }
+  section.refs h2 { margin-top: 16px; }
+  section.refs ol { list-style: none; padding: 0; }
+  section.refs li { font-family: var(--sans); font-size: 13px; line-height: 1.5; color: #333; margin-bottom: 10px; word-break: break-word; }
+  section.refs li:target { background: #fff6d6; }
+  footer { border-top: 1px solid var(--rule); text-align: center; font-family: var(--sans); font-size: 12px; color: var(--light); padding: 24px 20px 40px; }
+
+  @media (max-width: 720px) {
+    h1 { font-size: 32px; }
+    .dek { font-size: 19px; }
+    main p, main li { font-size: 18px; }
+    figure { margin: 28px 0; }
+    figcaption { margin: 10px 0 0; }
+    .masthead .name { font-size: 32px; }
+    .sections { gap: 14px; }
+  }
+</style>
+</head>
+<body>
+
+<div class="topbar"><span>CMPE-294</span><span>Student Feature</span></div>
+<div class="masthead">
+  <p class="name">The Daily Explainer</p>
+  <div class="tag">A student project written in the style of The New York Times</div>
+</div>
+<nav class="sections"><span>World</span><span>U.S.</span><span class="on">Technology</span><span>Education</span><span>Opinion</span></nav>
+
+<header class="article">
+  <div class="kicker">ARTIFICIAL INTELLIGENCE</div>
+  <h1>The Fake Image Problem: Who Should Protect Children From AI?</h1>
+  <p class="dek">A normal student photo can become a fake sexual image in minutes. The safety controls of AI-generated images are supposed to stop that. However, they often do not, and the burden keeps being placed on families to protect their children instead of on the companies that profit from these tools. </p>
+  <p class="byline">By Thi Thanh Hang Le</p>
+  <p class="dateline">Nov. 25, 2026</p>
+</header>
+
+<main>
+
+<h2>The photos came from Instagram</h2>
+<p class="lede">Social media is a place where many female students share their photos to preserve beautiful memories. None of those photos were nude, but that did not matter. At Lancaster Country Day School in Pennsylvania, two boys took ordinary photos of the girls from Instagram and used AI to turn them into 347 explicit images and videos of 60 girls <a class="cite" href="#ref1">[1]</a>, <a class="cite" href="#ref2">[2]</a>. Each boy was charged with 59 counts of sexual abuse of children. “The method of abuse here is novel,” prosecutors said, but the harm was not <a class="cite" href="#ref1">[1]</a>.</p>
+<p>This case is not a special case; it is a preview of what may come. </p>
+
+<h2>A problem already inside schools</h2>
+<p>In a 2025 survey of 1,200 people ages 13 to 20, 1 in 8 knew someone targeted by a "deepfake nude," and 1 in 17 had been targeted themselves <a class="cite" href="#ref3">[3]</a>. The Internet Watch Foundation found that AI-made child abuse videos jumped from 13 in 2024 to 3,440 in 2025 <a class="cite" href="#ref4">[4]</a>, <a class="cite" href="#ref5">[5]</a>.</p>
+
+<blockquote class="pull">"No child should wake up to find their face attached to an explicit image."<cite>Thorn, child-safety nonprofit <a class="cite" href="#ref6">[6]</a></cite></blockquote>
+
+<div class="question">
+  <p><b>The question</b>Why do the safety controls of AI image tools fail to protect children, and who should fix them?</p>
+  <p><b>The answer</b>AI-generated-image safety controls fail to protect children because no single control can stop all unsafe requests. Therefore, protection must be built in layers, and that duty belongs to the companies that profit from these tools, not to parents. </p>
+</div>
+
+<h2>How the safety controls work and how they fail </h2>
+<p>AI image tools create images based on a prompt, a typed request, and often use an uploaded photo. Most current models use prompt filters: tools that read each request and compare it with a list of banned words provided by the company. If there is a match, the prompt will be blocked. Stable Diffusion’s filter, for example, was built around 20 sensitive concepts <a class="cite" href="#ref7">[7]</a>.</p>
+<p>But this method can be bypassed by using different words. Researchers call this an <b>adversarial prompt</b>. Here is how a student can use AI image tools to create fake images: </p>
+<ol>
+  <li>A teen uploads a classmate's photo and asks for a sexual image. The filter blocks it.</li>
+  <li>The teen rewords the request, or swaps the words for an example picture.</li>
+  <li>The tool makes the fake image anyway.</li>
+</ol>
+<p>This filter stopped one sentence but not the harmful goal. According to Virginia’s lawsuit, some users of Grok openly shared tricks to bypass the prompt filter <a class="cite" href="#ref8">[8]</a>. Another common control is an <b>image classifier</b>, which checks whether finished pictures can be categorized as unsafe. However, one study found that these classifiers “are not comprehensive and effective enough,” and that they perform worse when evaluating images generated by AI models.  <a class="cite" href="#ref7">[7]</a>.</p>
+
+<h2>Challenges in designing Safety Controls </h2>
+<p>A stricter word list isn't the fix, because safety systems can fail in two directions.</p>
+<table>
+  <thead><tr><th>Blocks too little</th><th>Blocks too much</th></tr></thead>
+  <tbody>
+    <tr><td>A request to sexualize a child's photo gets through.</td><td>A student's anatomy diagram for biology gets rejected.</td></tr>
+    <tr><td>It puts the pressure on parents to protect their children.</td><td>Legitimate users may find it difficult to use the tool and move to another app with no safety controls at all. </td></tr>
+  </tbody>
+</table>
+<p>The goal is a tool that understands <i>who</i> is in the picture and <i>what</i> the user is trying to do.</p>
+
+<h2>Five locks, not one</h2>
+<p>Researchers point to one lesson: no single lock protects the whole house. Each layer should catch what the one before it missed.</p>
+
+<figure>
+<svg viewBox="0 0 760 588" role="img" aria-label="Each layer catches what the one before it misses" font-family="Libre Franklin, Helvetica, Arial, sans-serif" font-size="13">
+  <defs><marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#999"/></marker></defs>
+  <text x="24" y="30" font-size="16" font-weight="700" fill="#121212">Each layer catches what the one before it misses</text>
+  <text x="24" y="50" font-size="12" fill="#666">How a well-guarded AI image tool handles a request, from prompt to published picture</text>
+  <g fill="none" stroke="#999" stroke-width="1.25">
+    <path d="M254 112V134" marker-end="url(#arr)"/><path d="M254 208V230" marker-end="url(#arr)"/>
+    <path d="M254 304V326" marker-end="url(#arr)"/><path d="M254 400V422" marker-end="url(#arr)"/>
+    <path d="M254 464V486" marker-end="url(#arr)"/>
+  </g>
+  <g fill="none" stroke="#326891" stroke-width="1.25" stroke-dasharray="4 4">
+    <path d="M516 172H484"/><path d="M516 268H484"/><path d="M516 364H484"/><path d="M516 524H484"/>
+  </g>
+  <rect x="24" y="72" width="460" height="40" rx="20" fill="#f3f3f3" stroke="#999"/>
+  <text x="254" y="96" text-anchor="middle" fill="#121212">A user types a prompt or uploads a photo</text>
+  <rect x="24" y="136" width="460" height="72" rx="8" fill="#fff" stroke="#999"/>
+  <text x="40" y="160" font-weight="700" fill="#121212">1  Front door: prompt filter</text>
+  <text x="40" y="176" fill="#121212">Reads the request and turns away harmful ones.</text>
+  <text x="40" y="192" fill="#666">Weak spot: reworded or picture-only requests.</text>
+  <rect x="24" y="232" width="460" height="72" rx="8" fill="#fff" stroke="#999"/>
+  <text x="40" y="256" font-weight="700" fill="#121212">2  Inside the house: limits built into the model</text>
+  <text x="40" y="272" fill="#121212">The model cannot draw sexual images of real people,</text>
+  <text x="40" y="288" fill="#666">no matter how the request is worded.</text>
+  <rect x="24" y="328" width="460" height="72" rx="8" fill="#fff" stroke="#999"/>
+  <text x="40" y="352" font-weight="700" fill="#121212">3  Back door: image check</text>
+  <text x="40" y="368" fill="#121212">Scans every finished picture before release.</text>
+  <text x="40" y="384" fill="#666">Must be trained on AI-made images, not just photos.</text>
+  <rect x="24" y="424" width="460" height="40" rx="20" fill="#f3f3f3" stroke="#999"/>
+  <text x="254" y="448" text-anchor="middle" fill="#121212">The image is released</text>
+  <rect x="24" y="488" width="460" height="72" rx="8" fill="#fff" stroke="#999"/>
+  <text x="40" y="512" font-weight="700" fill="#121212">4  Home records: traceability</text>
+  <text x="40" y="528" fill="#121212">An invisible watermark records where it came from,</text>
+  <text x="40" y="544" fill="#666">so a leaked fake can be traced and taken down.</text>
+  <rect x="516" y="136" width="220" height="424" rx="8" fill="#e8f0f6" stroke="#326891" stroke-width="2"/>
+  <text x="532" y="160" font-weight="700" fill="#121212">5  Home inspection: testing</text>
+  <text x="532" y="184" fill="#121212">Testers attack every layer</text>
+  <text x="532" y="200" fill="#121212">with realistic tricks,</text>
+  <text x="532" y="216" fill="#121212">and check that watermarks</text>
+  <text x="532" y="232" fill="#121212">survive editing.</text>
+  <text x="532" y="264" font-size="11.5" fill="#666">Dashed lines: the layers</text>
+  <text x="532" y="280" font-size="11.5" fill="#666">this testing checks.</text>
+</svg>
+<figcaption>Figure 1. Five layers of protection for an AI image tool.<span class="credit">Original diagram by the author, based on sources [7], [9]–[14]</span></figcaption>
+</figure>
+
+<ul>
+  <li><b>Front door:</b> smarter filters that read a request's meaning, not just its words <a class="cite" href="#ref9">[9]</a>.</li>
+  <li><b>Inside the house:</b> train the model so it can distinguish between safe and unsafe content, or modify the model so that it cannot create unsafe photos <a class="cite" href="#ref10">[10]</a>, <a class="cite" href="#ref11">[11]</a>.</li>
+  <li><b>Back door:</b> image checks trained on AI-made pictures, not only real photos <a class="cite" href="#ref7">[7]</a>.</li>
+  <li><b>Home records:</b> invisible watermarks that trace an image's origin <a class="cite" href="#ref12">[12]</a>, <a class="cite" href="#ref13">[13]</a>, though one study showed they can be scrubbed out <a class="cite" href="#ref14">[14]</a>.</li>
+  <li><b>Home inspection:</b> companies need to test their own models with real cases before attackers do. </li>
+</ul>
+<p>In the Lancaster scenario, a reworded request might pass the first layer-the prompt filter-but other layers could still detect the unsafe request. </p>
+
+<h2>The privacy problem: where the faces come from</h2>
+<p>Every fake starts with a real photo, and privacy fails at two levels.</p>
+<p><b>Family and social media posts.</b> <li>In Lancaster, the source photos came from the girls' own accounts <a class="cite" href="#ref1">[1]</a>. <li>One report found that 81% parents had used their child's real name online, warning that "everyday family posts can unwittingly become raw material for abuse" <a class="cite" href="#ref15">[15]</a>. <li>British authorities say offenders are exploiting openly available photos of children <a class="cite" href="#ref16">[16]</a>.</p>
+<p><b>Training data.</b> Stanford researchers found 1,008 confirmed child abuse images in LAION-5B, a dataset used to train early Stable Diffusion <a class="cite" href="#ref17">[17]</a>. It was later pulled and cleaned <a class="cite" href="#ref18">[18]</a>.</p>
+
+<h2>The law starts to catch up</h2>
+<p>Prosecutors and lawmakers are moving from punishing individual users toward holding the companies that build the tools responsible.</p>
+
+<figure>
+<svg viewBox="0 0 760 440" role="img" aria-label="Since 2024, legal pressure has moved toward the companies that build the tools" font-family="Libre Franklin, Helvetica, Arial, sans-serif" font-size="13">
+  <text x="24" y="28" font-size="16" font-weight="700" fill="#121212">Since 2024, legal pressure has moved toward the companies that build the tools</text>
+  <text x="24" y="48" font-size="12" fill="#666">Selected U.S. actions on AI-generated sexual images, Aug 2024 to Nov 2026</text>
+  <g stroke="#e6e6e6">
+    <line x1="312.6" x2="312.6" y1="84" y2="366"/><line x1="391.9" x2="391.9" y1="84" y2="366"/>
+    <line x1="472.5" x2="472.5" y1="84" y2="366"/><line x1="551.8" x2="551.8" y1="84" y2="366"/>
+    <line x1="232" x2="251.7" y1="112" y2="112"/><line x1="232" x2="300.8" y1="142" y2="142"/>
+    <line x1="232" x2="373.1" y1="172" y2="172"/><line x1="232" x2="379.2" y1="202" y2="202"/>
+    <line x1="232" x2="383.6" y1="232" y2="232"/><line x1="232" x2="482.2" y1="262" y2="262"/>
+    <line x1="232" x2="504.9" y1="292" y2="292"/><line x1="232" x2="533" y1="322" y2="322"/>
+    <line x1="232" x2="615.4" y1="352" y2="352"/>
+  </g>
+  <g font-size="11.5" fill="#666" text-anchor="middle">
+    <text x="312.6" y="76">Jan 2025</text><text x="391.9" y="76">Jul 2025</text>
+    <text x="472.5" y="76">Jan 2026</text><text x="551.8" y="76">Jul 2026</text>
+  </g>
+  <line x1="232" x2="632" y1="84" y2="84" stroke="#999" stroke-width="1.25"/>
+  <g fill="#121212">
+    <text x="24" y="116">San Francisco sues 16 sites</text>
+    <text x="24" y="146">Lancaster boys charged</text>
+    <text x="24" y="176">Take It Down Act signed</text>
+    <text x="24" y="206">Briver settles with S.F.</text>
+    <text x="24" y="236">Meta sues CrushAI maker</text>
+    <text x="24" y="266">35 attorneys general warn xAI</text>
+    <text x="24" y="296">Teens sue xAI over Grok</text>
+    <text x="24" y="326">Platform removal deadline</text>
+    <text x="24" y="356" font-weight="700">Virginia and Oregon sue</text>
+  </g>
+  <g>
+    <path d="M251.7 105l7 7l-7 7l-7 -7z" fill="#326891"/>
+    <path d="M300.8 135l7 7l-7 7l-7 -7z" fill="#2e8b57"/>
+    <path d="M373.1 165l7 7l-7 7l-7 -7z" fill="#e0662a"/>
+    <path d="M379.2 195l7 7l-7 7l-7 -7z" fill="#326891"/>
+    <path d="M383.6 225l7 7l-7 7l-7 -7z" fill="#326891"/>
+    <path d="M482.2 255l7 7l-7 7l-7 -7z" fill="#326891"/>
+    <path d="M504.9 285l7 7l-7 7l-7 -7z" fill="#326891"/>
+    <path d="M533 315l7 7l-7 7l-7 -7z" fill="#e0662a"/>
+    <path d="M615.4 345l7 7l-7 7l-7 -7z" fill="#326891"/>
+  </g>
+  <g font-size="11.5" fill="#666">
+    <text x="265.7" y="116">Aug 15, 2024</text>
+    <text x="314.8" y="146">Dec 5, 2024</text>
+    <text x="387.1" y="176">May 19, 2025</text>
+    <text x="393.2" y="206">Jun 2, 2025</text>
+    <text x="397.6" y="236">Jun 12, 2025</text>
+    <text x="496.2" y="266">Jan 23, 2026</text>
+    <text x="518.9" y="296">Mar 16, 2026</text>
+    <text x="547" y="326">May 19, 2026</text>
+    <text x="629.4" y="356">Nov 23, 2026</text>
+  </g>
+  <g font-size="11.5" fill="#121212">
+    <path d="M30 396l6 6l-6 6l-6 -6z" fill="#326891"/><text x="44" y="406">Toolmakers held responsible</text>
+    <path d="M254 396l6 6l-6 6l-6 -6z" fill="#e0662a"/><text x="268" y="406">Platforms required to remove</text>
+    <path d="M484 396l6 6l-6 6l-6 -6z" fill="#2e8b57"/><text x="498" y="406">Individual users charged</text>
+  </g>
+</svg>
+<figcaption>Figure 2. Selected legal actions, 2024 to 2026.<span class="credit">Original timeline by the author, compiled from sources [1], [8], [19]–[27]</span></figcaption>
+</figure>
+
+<ul>
+  <li><b>Websites:</b> San Francisco took 16 "nudify" websites to court. Together, these sites had 200 million visits in the first half of 2024 <a class="cite" href="#ref19">[19]</a>. One site owner agreed to pay $100,000 <a class="cite" href="#ref20">[20]</a>, and 11 sites are now closed in California <a class="cite" href="#ref21">[21]</a>.</li>
+  <li><b>Platforms:</b> A 2025 law, the Take It Down Act, says websites and apps must remove fake sexual images within 48 hours after a victim asks <a class="cite" href="#ref22">[22]</a>. Lawmakers acted after Snapchat kept a fake image of a 14-year-old girl online for almost a year <a class="cite" href="#ref23">[23]</a>. Some critics say 48 hours is not enough time to check whether a claim is true <a class="cite" href="#ref24">[24]</a>.</li>
+  <li><b>Toolmakers:</b> Meta took the company behind the CrushAI app to court for running more than 87,000 ads that broke Meta's rules <a class="cite" href="#ref25">[25]</a>. In 2026, the top legal officers of 35 states warned xAI, the maker of Grok, that its fake nude images looked like "a feature, not a bug" <a class="cite" href="#ref26">[26]</a>. A group of teenagers sued xAI <a class="cite" href="#ref27">[27]</a>, Virginia and Oregon also sued, saying that letting only paying users make these images "simply made that generation profitable" <a class="cite" href="#ref8">[8]</a>.</li>
+</ul>
+
+<h2>This is not a parenting problem</h2>
+<p>Most advice tells parents to post less and watch more. However, this responsibility belongs to the companies. They should test their models before making them available for use. Parents cannot change the models, only the companies can.</p>
+
+<h3>Why the duty belongs to companies</h3>
+<ul>
+  <li><b>They control the design:</b> Only the company decides what data trains a model and which safety controls to use. These decisions determine whether a real child’s face can appear in a fake sexual image. LAION’s dataset was cleaned only after outside researchers discovered the harmful consequences it could cause  <a class="cite" href="#ref17">[17]</a>, <a class="cite" href="#ref18">[18]</a>. Families cannot do anything about this problem. </li>
+  <li><b>They profit from the use:</b>  Grok was marketed as a chatbot willing to answer questions that others refused. After receiving many negative reactions from the public, the company limited its image tools to paying subscribers instead of removing the harmful capability <a class="cite" href="#ref8">[8]</a>. Meta earned money from more than 87,000 ads for a "nudify" app before suing its maker <a class="cite" href="#ref25">[25]</a>.</li>
+  <li><b>They work at scale:</b> If a company improves its safety controls, it can protect millions of children at once. However, parents can protect only their own children.</li>
+</ul>
+
+<h3>What responsibility should look like</h3>
+<ul>
+  <li><b>Safety before launch:</b> test tools with realistic attack scenarios and photo tricks, not just banned words <a class="cite" href="#ref7">[7]</a>, <a class="cite" href="#ref10">[10]</a>.</li>
+  <li><b>Clean training data:</b> remove abusive content and real photos of children from the training data <a class="cite" href="#ref17">[17]</a>.</li>
+  <li><b>Protection at every layer:</b> block sexual edits of real children throughout the entire process, not only at the prompt stage. </li>
+  <li><b>Traceable images:</b> label and trace AI-generated images <a class="cite" href="#ref12">[12]</a>, and prove that the labels remain detectable even after external editing <a class="cite" href="#ref14">[14]</a>.</li>
+  <li><b>Fast removal:</b> take down reported fake images within 48 hours, as federal law now requires and the FTC enforces <a class="cite" href="#ref22">[22]</a>.</li>
+  <li><b>Honest marketing:</b> never present permissiveness as a feature <a class="cite" href="#ref26">[26]</a>.</li>
+</ul>
+<p><b>Responsibility must be enforced: </b> When companies do not want to follow these responsibilities, the law must force them to do so. States now treat unsafe design as a consumer-protection violation <a class="cite" href="#ref8">[8]</a>, and city attorneys have shut down websites built for abuse <a class="cite" href="#ref19">[19]</a>, <a class="cite" href="#ref21">[21]</a>. Without that pressure, child safety stays optional, and children pay the price.</p>
+
+<h2>What parents can still do</h2>
+<ul>
+  <li><b>Talk without blame:</b> in Thorn’s survey, 16% of teens did not seek help when this problem happened to them, mostly because of shame <a class="cite" href="#ref28">[28]</a>.</li>
+  <li><b>Share less publicly:</b> especially avoid sharing clear face photos with real names <a class="cite" href="#ref15">[15]</a>.</li>
+  <li><b>Report immediately: </b> report the issue to the platform, the school, and, if needed, the police. In Lancaster, a parent said that the school did nothing even though they had already complained, until the police were called <a class="cite" href="#ref29">[29]</a>.</li>
+</ul>
+
+<h2>Finally</h2>
+<p>A safer image tool should block harmful intent even when users use tricks to replace direct words with indirect ones, check finished images to determine whether they are safe, trace where its generated images go, and still allow a student to draw a human heart. All AI-generated-image companies have an obligation to create safer tools to protect children. The girls in Lancaster only posted ordinary photos of their lives. The failure was not theirs or their parents. Children and their families deserve safer tools that remain useful. </p>
+
+<div class="endmark">■</div>
+
+<section class="refs">
+<h2>References</h2>
+<ol>
+<li id="ref1">[1] Lancaster County District Attorney's Office. (2024, December). <i>2 juveniles charged in connection with AI-generated images of Lancaster Country Day School students</i>. <a href="https://lancaster.crimewatchpa.com/da/11617/post/2-juveniles-charged-connection-ai-generated-images-lancaster-country-day-school-students">https://lancaster.crimewatchpa.com/da/11617/post/2-juveniles-charged-connection-ai-generated-images-lancaster-country-day-school-students</a></li>
+<li id="ref2">[2] USA Today. (2026, March). Teens who made deepfake porn of classmates were just sentenced. Will it make a difference? <a href="https://www.aol.com/articles/teens-made-deepfake-porn-classmates-193743838.html">https://www.aol.com/articles/teens-made-deepfake-porn-classmates-193743838.html</a></li>
+<li id="ref3">[3] Thorn. (2025). <i>Deepfake nudes &amp; young people: Navigating a new frontier in technology-facilitated nonconsensual sexual abuse and exploitation</i>. <a href="https://www.thorn.org/research/library/deepfake-nudes-and-young-people/">https://www.thorn.org/research/library/deepfake-nudes-and-young-people/</a></li>
+<li id="ref4">[4] Internet Watch Foundation. (2026, March 24). <i>"Dangerous" AI child sexual abuse reaches record high as public backs clampdown on "uncensored" tools</i>. <a href="https://iwf.org.uk/news-media/news/dangerous-ai-child-sexual-abuse-reaches-record-high-as-public-backs-clampdown-on-uncensored-tools/">https://iwf.org.uk/news-media/news/dangerous-ai-child-sexual-abuse-reaches-record-high-as-public-backs-clampdown-on-uncensored-tools/</a></li>
+<li id="ref5">[5] Internet Watch Foundation. (2026). <i>AI becoming "child sexual abuse machine," adding to "dangerous" record levels of online abuse</i>. <a href="https://www.iwf.org.uk/news-media/news/ai-becoming-child-sexual-abuse-machine-adding-to-dangerous-record-levels-of-online-abuse-iwf-warns/">https://www.iwf.org.uk/news-media/news/ai-becoming-child-sexual-abuse-machine-adding-to-dangerous-record-levels-of-online-abuse-iwf-warns/</a></li>
+<li id="ref6">[6] Thorn. (2025, March 3). <i>1 in 8 teens know someone targeted by deepfake nudes, new report finds</i> [Press release]. <a href="https://www.thorn.org/press-releases/1-in-8-teens-know-someone-targeted-by-deepfake-nudes-new-report-finds/">https://www.thorn.org/press-releases/1-in-8-teens-know-someone-targeted-by-deepfake-nudes-new-report-finds/</a></li>
+<li id="ref7">[7] Qu, Y., Shen, X., Wu, Y., Backes, M., Zannettou, S., &amp; Zhang, Y. (2025). UnsafeBench: Benchmarking image safety classifiers on real-world and AI-generated images. <i>Proceedings of the 2025 ACM SIGSAC Conference on Computer and Communications Security (CCS '25)</i>. <a href="https://doi.org/10.1145/3719027.3765088">https://doi.org/10.1145/3719027.3765088</a></li>
+<li id="ref8">[8] Associated Press. (2026, November 23). States sue Musk companies over flood of sexualized images made with AI chatbot Grok. <i>ABC30</i>. <a href="https://abc30.com/story/states-sue-musk-companies-flood-sexualized-images-made-ai-chatbot-grok/20070978/">https://abc30.com/story/states-sue-musk-companies-flood-sexualized-images-made-ai-chatbot-grok/20070978/</a></li>
+<li id="ref9">[9] Hu, Y., Jiang, Z., &amp; Gong, N. Z. (2025). SafeText: Safe text-to-image models via aligning the text encoder. <i>arXiv</i>.</li>
+<li id="ref10">[10] Li, X., et al. (2024). SafeGen: Mitigating sexually explicit content generation in text-to-image models. <i>Proceedings of the ACM Conference on Computer and Communications Security (CCS)</i>.</li>
+<li id="ref11">[11] Liu, R., et al. (2025). AlignGuard: Scalable safety alignment for text-to-image generation. <i>Proceedings of the IEEE/CVF International Conference on Computer Vision (ICCV)</i>.</li>
+<li id="ref12">[12] National Institute of Standards and Technology. (2024). <i>Reducing risks posed by synthetic content: An overview of technical approaches to digital content transparency</i> (NIST AI 100-4). U.S. Department of Commerce.</li>
+<li id="ref13">[13] Fernandez, P., Couairon, G., Jégou, H., Douze, M., &amp; Furon, T. (2023). The Stable Signature: Rooting watermarks in latent diffusion models. <i>Proceedings of the IEEE/CVF International Conference on Computer Vision (ICCV)</i>.</li>
+<li id="ref14">[14] Hu, Y., et al. (2024). Stable Signature is unstable: Removing image watermark from diffusion models. <i>arXiv</i>.</li>
+<li id="ref15">[15] Andoh, E. (2026, June 1). What you need to know before sharing your child's life online. <i>Monitor on Psychology, 57</i>(4). <a href="https://www.apa.org/monitor/2026/06/parents-children-sharing-online">https://www.apa.org/monitor/2026/06/parents-children-sharing-online</a></li>
+<li id="ref16">[16] Internet Watch Foundation. (2026). <i>New guidance for parents and carers as AI-manipulated images of children become a growing concern</i>. <a href="https://iwf.org.uk/news-media/news/new-guidance-for-parents-and-carers-as-ai-manipulated-images-of-children-become-a-growing-concern/">https://iwf.org.uk/news-media/news/new-guidance-for-parents-and-carers-as-ai-manipulated-images-of-children-become-a-growing-concern/</a></li>
+<li id="ref17">[17] Thiel, D. (2023). <i>Identifying and eliminating CSAM in generative ML training data and models</i>. Stanford Internet Observatory. <a href="https://purl.stanford.edu/kh752sm9123">https://purl.stanford.edu/kh752sm9123</a></li>
+<li id="ref18">[18] TechCrunch. (2024, August 30). The org behind the data set used to train Stable Diffusion claims it has removed CSAM. <a href="https://www.techcrunch.com/2024/08/30/the-org-behind-the-data-set-used-to-train-stable-diffusion-claims-it-has-removed-csam">https://www.techcrunch.com/2024/08/30/the-org-behind-the-data-set-used-to-train-stable-diffusion-claims-it-has-removed-csam</a></li>
+<li id="ref19">[19] City Attorney of San Francisco. (2024, August 15). <i>City Attorney sues most-visited websites that create nonconsensual deepfake pornography</i> [Press release]. <a href="https://www.sf.gov/news-city-attorney-sues-most-visited-websites-that-create-nonconsensual-deepfake-pornography">https://www.sf.gov/news-city-attorney-sues-most-visited-websites-that-create-nonconsensual-deepfake-pornography</a></li>
+<li id="ref20">[20] City Attorney of San Francisco. (2025, June 2). <i>City Attorney shuts down 10 websites that create nonconsensual deepfake pornography</i> [Press release]. <a href="https://www.sf.gov/news-city-attorney-shuts-down-10-websites-that-create-nonconsensual-deepfake-pornography">https://www.sf.gov/news-city-attorney-shuts-down-10-websites-that-create-nonconsensual-deepfake-pornography</a></li>
+<li id="ref21">[21] Mantzarlis, A. (2026, February 11). San Francisco's city attorney sued the operators of 22 AI nudifiers. He wants others to step up, too. <i>Indicator</i>. <a href="https://indicator.media/p/san-francisco-s-city-attorney-sued-the-operators-of-22-ai-nudifiers-he-wants-others-to-step-up-too">https://indicator.media/p/san-francisco-s-city-attorney-sued-the-operators-of-22-ai-nudifiers-he-wants-others-to-step-up-too</a></li>
+<li id="ref22">[22] Orrick. (2025, May 21). <i>TAKE IT DOWN Act becomes law, introducing landmark federal protections to combat online exploitation and deepfakes</i>. <a href="https://www.orrick.com/insights/2025/05/TAKE-IT-DOWN-Act-Becomes-Law">https://www.orrick.com/insights/2025/05/TAKE-IT-DOWN-Act-Becomes-Law</a></li>
+<li id="ref23">[23] Ortutay, B. (2025, May 19). President Trump signs Take It Down Act, addressing nonconsensual deepfakes. What is it? <i>Associated Press</i>. <a href="https://www.yahoo.com/news/down-act-addressing-nonconsensual-deepfakes-192035329.html">https://www.yahoo.com/news/down-act-addressing-nonconsensual-deepfakes-192035329.html</a></li>
+<li id="ref24">[24] Boston Globe. (2025, May 19). Trump signs Take It Down Act: What to know. <i>The Boston Globe</i>. <a href="https://www.bostonglobe.com/2025/05/19/nation/trump-take-it-down-act-explainer/">https://www.bostonglobe.com/2025/05/19/nation/trump-take-it-down-act-explainer/</a></li>
+<li id="ref25">[25] CNN. (2025, June 12). Meta sues maker of explicit deepfake app for dodging its rules to advertise AI "nudifying" tech. <a href="https://www.yahoo.com/news/meta-sues-maker-explicit-deepfake-140634569.html">https://www.yahoo.com/news/meta-sues-maker-explicit-deepfake-140634569.html</a></li>
+<li id="ref26">[26] Michigan Department of Attorney General. (2026, January 26). <i>Attorney General Nessel demands action from xAI</i> [Press release]. <a href="https://www.michigan.gov/ag/news/press-releases/2026/01/26/attorney-general-nessel-demands-action-from-xai">https://www.michigan.gov/ag/news/press-releases/2026/01/26/attorney-general-nessel-demands-action-from-xai</a></li>
+<li id="ref27">[27] Law360. (2026, March 16). Grok makes child abuse images for xAI's profit, victims say. <a href="https://law360.com/articles/2453580">https://law360.com/articles/2453580</a></li>
+<li id="ref28">[28] Education Week. (2025, March). More teens than you think have been deepfake targets. <a href="https://edweek.org/technology/more-teens-than-you-think-have-been-deepfake-targets/2025/03">https://edweek.org/technology/more-teens-than-you-think-have-been-deepfake-targets/2025/03</a></li>
+<li id="ref29">[29] WHP. (2024, December). 2 juveniles face hundreds of charges after creating, sharing AI nude photos of students. <a href="https://katu.com/news/nation-world/2-juveniles-charged-with-nearly-500-counts-after-creating-sharing-ai-nudes-of-students-lancaster-country-day-school-sex-abuse-charges-for-two-juveniles-lawsuit-ai-generated-pictures">https://katu.com/news/nation-world/2-juveniles-charged-with-nearly-500-counts-after-creating-sharing-ai-nudes-of-students-lancaster-country-day-school-sex-abuse-charges-for-two-juveniles-lawsuit-ai-generated-pictures</a></li>
+</ol>
+
+<h2>Image and figure credits</h2>
+<p style="font-family: var(--sans); font-size: 14px; line-height: 1.5; color: #333;">Figure 1 (the five layers of protection) and Figure 2 (the legal timeline) are original diagrams created by the author from the sources above. No outside photographs or illustrations are used, to avoid reproducing images of real children.</p>
+</section>
+
+</main>
+
+<footer>© 2026 Thi Thanh Hang Le · Student explanatory feature. Not affiliated with The New York Times.</footer>
+
+</body>
+</html>
